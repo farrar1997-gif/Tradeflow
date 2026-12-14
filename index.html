@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f45">
+<title>TradeFlow</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#102f45;--green:#19c96b;--mint:#e9fbf1;--ink:#172b3a;--muted:#607381;--line:#dce5e9;--bg:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-.6px}.tag{color:#c8dce5;font-size:13px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:16px 14px 90px}.tabs{display:flex;gap:8px;overflow:auto;margin:4px 0 16px}
+button,.tab{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.tab{background:white;color:var(--navy);white-space:nowrap}.tab.active,button.primary{background:var(--green);color:#082b1a}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #102f4508}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #cbd8de;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary{width:100%;margin-top:14px}.secondary{background:#edf3f5;color:var(--navy)}.danger{background:#fff0f0;color:#a22}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f7f8;border-radius:13px;padding:14px}.stat b{display:block;font-size:25px;margin-top:5px}
+.money{font-size:25px;font-weight:800;color:#087b43}.job{padding:13px 0;border-bottom:1px solid var(--line)}.job:last-child{border:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions a{display:inline-block;text-decoration:none;background:var(--mint);color:#075c32;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:12px}.check input{width:auto}
+.hidden{display:none!important}.notice{background:#fff8df;padding:12px;border-radius:10px;font-size:13px;color:#66521a}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">TradeFlow</div><div class="tag">Your trade. Your business. Under control.</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Dashboard</button>
+<button class="tab" data-tab="new">New job / quote</button>
+<button class="tab" data-tab="jobs">Jobs</button>
+</nav>
+<section id="home">
+<h1>Business overview</h1>
+<div class="stats">
+<div class="stat"><span class="muted">Saved jobs</span><b id="jobCount">0</b></div>
+<div class="stat"><span class="muted">Quoted value</span><b id="quoteTotal">£0.00</b></div>
+</div>
+<div class="card"><h2>Quick start</h2><p class="muted">Create a job, record its address, work out your quote and open the location in your maps app.</p><button class="primary" onclick="showTab('new')">＋ Create a job or quote</button></div>
+<div class="notice">Starter preview: information is saved only in this browser on this device. It is not yet backed up online or protected by customer accounts.</div>
+</section>
+<section id="new" class="hidden">
+<h1>New job / quote</h1>
+<div class="card">
+<h2>Customer and work</h2>
+<label>Customer name</label><input id="customer" placeholder="e.g. Jamie Smith">
+<label>Customer contact (optional)</label><input id="contact" placeholder="Phone or email">
+<label>Trade</label><select id="trade"><option>General trade</option><option>Plumbing & heating</option><option>Electrical</option><option>Building</option><option>Roofing</option><option>Decorating</option><option>Plastering</option><option>Carpentry & joinery</option><option>Landscaping & gardening</option><option>Cleaning</option><option>Other</option></select>
+<label>Job description</label><textarea id="description" placeholder="Describe the work to be completed"></textarea>
+</div>
+<div class="card">
+<h2>📍 Job location</h2>
+<label>Address line</label><input id="address" placeholder="House number and street">
+<div class="grid"><div><label>Town / city</label><input id="town" placeholder="Town or city"></div><div><label>Postcode</label><input id="postcode" placeholder="Postcode"></div></div>
+<label>Access and directions (optional)</label><textarea id="directions" placeholder="Parking, access notes or directions"></textarea>
+<p class="muted">The job location is separate from the customer's contact details. A maps link is created when you save the job.</p>
+</div>
+<div class="card">
+<h2>Internal costs</h2>
+<p class="muted">Enter combined totals for now. Item-by-item merchant and worker entries will be added in a later build.</p>
+<div class="grid"><div><label>Materials total (£)</label><input id="materials" type="number" min="0" step=".01" value="0"></div><div><label>Labour total (£)</label><input id="labour" type="number" min="0" step=".01" value="0"></div></div>
+<label>Markup on cost (%)</label><input id="markup" type="number" min="0" max="500" step="1" value="20">
+<label>VAT treatment</label><select id="vat"><option value="none">Not adding VAT</option><option value="20">Standard VAT 20% (if applicable)</option><option value="5">Reduced VAT 5% (if applicable)</option></select>
+<div class="card" style="background:#f4f8f6;margin-top:14px">
+<div class="muted">Total internal costs</div><div id="costDisplay">£0.00</div>
+<div class="muted" style="margin-top:8px">Quote before VAT</div><div id="sellDisplay" class="money">£0.00</div>
+<div class="muted" style="margin-top:8px">Quote including selected VAT</div><div id="vatDisplay" class="money">£0.00</div>
+</div>
+<label class="check"><input type="checkbox" id="vatRegistered"> I am VAT registered and this VAT treatment is appropriate</label>
+<button class="primary" id="saveJob">Save job on this device</button>
+<p class="muted">Markup is calculated as a percentage added to cost; it is not the same as gross profit margin. Check the correct VAT treatment for your work before issuing a quote.</p>
+</div>
+</section>
+<section id="jobs" class="hidden">
+<h1>Saved jobs</h1><div id="jobList" class="card"><p class="muted">No jobs saved yet.</p></div>
+</section>
+<footer>TradeFlow starter • Local demo only • Not yet a live commercial service</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['customer','contact','trade','description','address','town','postcode','directions','materials','labour','markup','vat','vatRegistered'];
+let jobs=JSON.parse(localStorage.getItem('tradeflow_jobs_v1')||'[]');
+function showTab(tab){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='jobs')renderJobs();if(tab==='home')renderHome();window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function number(id){return Math.max(0,Number($(id).value)||0)}
+function totals(){let cost=number('materials')+number('labour'),sell=cost*(1+number('markup')/100),rate=$('vat').value==='none'?0:Number($('vat').value),vat=sell*rate/100;return {cost,sell,vat,total:sell+vat}}
+function gbp(n){return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n)}
+function updateTotals(){let t=totals();$('costDisplay').textContent=gbp(t.cost);$('sellDisplay').textContent=gbp(t.sell);$('vatDisplay').textContent=gbp(t.total)}
+['materials','labour','markup','vat'].forEach(id=>$(id).addEventListener('input',updateTotals));
+function addressText(j){return [j.address,j.town,j.postcode].filter(Boolean).join(', ')}
+function mapLinks(j){let q=encodeURIComponent(addressText(j));return {google:'https://www.google.com/maps/dir/?api=1&destination='+q,apple:'https://maps.apple.com/?daddr='+q}}
+$('saveJob').addEventListener('click',()=>{
+ let j={id:Date.now(),created:new Date().toISOString()};fields.forEach(k=>j[k]=$(k).type==='checkbox'?$(k).checked:$(k).value);
+ if(!j.customer.trim()||!j.description.trim()){alert('Please enter a customer name and job description.');return}
+ if(!addressText(j)){alert('Please enter the job address, town or postcode.');return}
+ Object.assign(j,totals());jobs.unshift(j);localStorage.setItem('tradeflow_jobs_v1',JSON.stringify(jobs));fields.forEach(k=>{if($(k).type==='checkbox')$(k).checked=false;else if(['materials','labour'].includes(k))$(k).value='0';else if(k==='markup')$(k).value='20';else if(k==='vat')$(k).value='none';else if(k==='trade')$(k).value='General trade';else $(k).value=''});updateTotals();alert('Job saved on this device.');showTab('jobs');
+});
+function renderHome(){$('jobCount').textContent=jobs.length;$('quoteTotal').textContent=gbp(jobs.reduce((a,j)=>a+(Number(j.total)||0),0))}
+function renderJobs(){
+ let el=$('jobList');if(!jobs.length){el.innerHTML='<p class="muted">No jobs saved yet.</p>';return}
+ el.innerHTML=jobs.map(j=>{let links=mapLinks(j),safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return `<div class="job"><strong>${safe(j.customer)}</strong><div>${safe(j.description)}</div><div class="muted">${safe(addressText(j))}</div><div style="font-weight:800;margin-top:7px">${gbp(Number(j.total)||0)}</div><div class="actions"><a target="_blank" rel="noopener" href="${links.google}">Open in Google Maps ↗</a><a target="_blank" rel="noopener" href="${links.apple}">Apple Maps ↗</a><button class="secondary" onclick="customerQuote(${j.id})">Customer quote</button><button class="danger" onclick="deleteJob(${j.id})">Delete</button></div></div>`}).join('');
+}
+window.deleteJob=id=>{if(confirm('Delete this job from this device?')){jobs=jobs.filter(j=>j.id!==id);localStorage.setItem('tradeflow_jobs_v1',JSON.stringify(jobs));renderJobs();renderHome()}};
+window.customerQuote=id=>{let j=jobs.find(x=>x.id===id);if(!j)return;let w=window.open('','_blank');let safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));w.document.write(`<title>TradeFlow quote</title><body style="font:16px Arial;max-width:680px;margin:40px auto;padding:20px;color:#172b3a"><h1 style="color:#102f45">TradeFlow</h1><h2>Quotation</h2><p><b>Prepared for:</b> ${safe(j.customer)}</p><p><b>Job:</b> ${safe(j.description)}</p><p><b>Job address:</b> ${safe(addressText(j))}</p><hr><h2>Total: ${gbp(Number(j.total)||0)}</h2><p>Thank you for the opportunity to quote for this work.</p><p style="color:#607381;font-size:12px">This is a basic preview. Add your business details and confirm VAT treatment before sending.</p><button onclick="window.print()">Print / Save as PDF</button></body>`);w.document.close()};
+updateTotals();renderHome();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
